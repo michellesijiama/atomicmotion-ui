@@ -40,7 +40,7 @@ full source and **Setup** has install commands, a working example and props.
 </tr>
 </table>
 
-**[See all 26 components in the live gallery](https://atomicmotion.dev)**, or browse their source by category in [components/](components/README.md).
+**[See all 27 components in the live gallery](https://atomicmotion.dev)**, or browse their source by category in [components/](components/README.md).
 <!-- component-catalogue:end -->
 
 Gemini Live and Voice Bloom are interface demos and do not connect to an AI

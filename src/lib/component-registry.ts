@@ -162,6 +162,19 @@ export const componentRegistry = {
       },
     ],
   }),
+  stitchAgent: createComponentMeta({
+    id: "stitch-agent",
+    // Not published yet: remove this line to show it in the gallery.
+    hidden: true,
+    index: "029",
+    title: "Stitch Agent",
+    description:
+      "A personal agent that lives on a sheer ribbon and quietly embroiders a tiny motif for each thing it handles, staying pale until your cursor comes near, then taking colour and opening a small card where you can undo it",
+    category: "AI",
+    createdAt: "2026-12-05",
+    codePath: "components/ai/stitch-agent/stitch-agent.tsx",
+    stageBackground: "gray",
+  }),
   organicUI: createComponentMeta({
     id: "organic-ui",
     index: "025",
