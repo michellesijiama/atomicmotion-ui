@@ -170,15 +170,31 @@ export function renderReadme(entry) {
   ].join("\n");
 }
 
+// The root README shows every component as a cover grid, three to a row.
+// Each cover is the gallery card captured by capture-readme-covers.mjs and
+// opens the live demo; hidden entries
+// have no gallery page, so their cover opens the folder README instead.
+const CATALOGUE_COLUMNS = 3;
+const html = (text = "") => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 export function renderCatalogue(entries) {
-  return [
-    "| Preview | Component | Category | Source | Setup |",
-    "| --- | --- | --- | --- | --- |",
-    ...entries.map((entry) => {
-          const access = `[Source](${entry.codePath})`;
-      return `| <img src="public/previews/${entry.id}.png" width="160" alt="${cell(entry.title)} preview"> | **${cell(entry.title)}** | ${cell(entry.category)} | ${access} | [README](${readmePath(entry)}) |`;
-    }),
-  ].join("\n");
+  // Components with a live page come first, in registry order.
+  const ordered = [...entries.filter((entry) => !entry.hidden), ...entries.filter((entry) => entry.hidden)];
+  const cells = ordered.map((entry) => {
+    const setup = readmePath(entry);
+    const demo = entry.hidden ? null : `${SITE}/components/${entry.id}`;
+    const links = [
+      demo && `<a href="${demo}">Demo</a>`,
+      `<a href="${entry.codePath}">Code</a>`,
+      `<a href="${setup}">Setup</a>`,
+    ].filter(Boolean).join(" · ");
+    return `<td align="center" valign="top" width="33%"><a href="${demo ?? setup}"><img src="docs/images/covers/${entry.id}.png" width="260" alt="${html(entry.title)} preview"></a><br><b>${html(entry.title)}</b><br><sub>${html(entry.category)} · ${links}</sub></td>`;
+  });
+  const rows = [];
+  for (let i = 0; i < cells.length; i += CATALOGUE_COLUMNS) {
+    rows.push(`<tr>\n${cells.slice(i, i + CATALOGUE_COLUMNS).join("\n")}\n</tr>`);
+  }
+  return `<table>\n${rows.join("\n")}\n</table>`;
 }
 export const CATALOGUE_BLOCK = /<!-- component-catalogue:start -->[\s\S]*?<!-- component-catalogue:end -->/;
 

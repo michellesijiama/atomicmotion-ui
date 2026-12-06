@@ -116,7 +116,7 @@ test("README guard rejects a stale root catalogue while folder docs are current"
 });
 test("documentation guard includes the integration guide and catalogue overview", (t) => {
   const fixture = docsFixture(t);
-  for (const path of ["ASSETS.md", "CONTRIBUTING.md", "SECURITY.md", "components/README.md", "archive/README.md", "public/emoji/README.md"]) fixture.put(path, "# Documentation");
+  for (const path of ["ASSETS.md", "CONTRIBUTING.md", "SECURITY.md", "components/README.md", "archive/README.md", "public/README.md", "public/emoji/README.md", "scripts/README.md"]) fixture.put(path, "# Documentation");
   const targets = Array.from({ length: 15 }, (_, i) => `docs/target-${i}.md`);
   for (const path of targets) fixture.put(path, "# Target");
   fixture.put("README.md", targets.map((path) => `[Target](${path})`).join("\n"));

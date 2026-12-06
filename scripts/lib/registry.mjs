@@ -56,6 +56,8 @@ export function readRegistry(path = "src/lib/component-registry.ts") {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id)) throw new Error(`invalid component id: ${entry.id}`);
     if (ids.has(entry.id)) throw new Error(`duplicate component id: ${entry.id}`);
     ids.add(entry.id);
+    // Hidden entries stay in the library but have no gallery page to link to.
+    entry.hidden = properties.get("hidden")?.kind === ts.SyntaxKind.TrueKeyword;
     const inspiration = properties.get("inspiredBy");
     if (inspiration) {
       const fields = objectProperties(inspiration, `[${entry.id}] inspiredBy`);

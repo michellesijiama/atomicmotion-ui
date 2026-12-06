@@ -15,6 +15,7 @@
     "start": "next start",
     "capture:home-previews": "node scripts/capture-home-previews.mjs",
     "capture:preview-loop": "node scripts/capture-preview-loop.mjs",
+    "capture:readme-covers": "node scripts/capture-readme-covers.mjs",
     "generate:readmes": "node scripts/generate-component-readmes.mjs",
     "generate:free-lock": "node scripts/generate-free-library-lock.mjs",
     "export:free": "node scripts/export-free-library.mjs",
