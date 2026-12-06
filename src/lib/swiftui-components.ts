@@ -1,6 +1,11 @@
 export const SWIFT_PACKAGE_REPO = "https://github.com/michellesijiama/atomicmotion-ui";
 
 export const swiftUIComponents = {
+  "liquid-chrome-agent": {
+    sourceFile: "LiquidChromeAgent.swift",
+    usage: "Render LiquidChromeAgent() in a view at least 420 points tall. Pass background to match the surface behind it, and blur to change how soft the chrome looks under the panel.",
+    previewDescription: "Watch the pill open into the panel, then the agent reads your sleep, books a ride and orders a coffee. Tap a reply or the microphone to steer it.",
+  },
   "particle-conversation": {
     sourceFile: "ParticleConversation.swift",
     usage: "Render ParticleConversation() for the bundled First Light demo. Pass audioURL to play a local file, or use ParticleConversation(input: .microphone) and set NSMicrophoneUsageDescription in your app.",

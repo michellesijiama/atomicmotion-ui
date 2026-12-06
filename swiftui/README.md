@@ -8,6 +8,15 @@ Native components for iOS and iPadOS 17 or later. AtomicMotionUI uses SwiftUI, U
 2. Select the `main` branch and add the **AtomicMotionUI** product to your app target.
 3. For a local checkout, use **Add Local** and select the repository root containing `Package.swift`.
 
+## Liquid Chrome Agent
+
+Render `LiquidChromeAgent()` in a view at least 420 points tall. It plays the same morning as the React version: the pill opens into a frosted panel, then the agent reads your sleep, books a ride and orders a coffee. Tap a reply to choose it, or the microphone to ask the next question. Metal draws the chrome, the glass and the agent, and SwiftUI lays the text and cards over them. Pass `background` to match the surface behind the view and `blur` to soften or sharpen the chrome under the panel. The two photos are credited in the [asset credits](../ASSETS.md).
+
+```swift
+LiquidChromeAgent(blur: 12, background: .white)
+    .ignoresSafeArea()
+```
+
 ## Soft Menu Reveal
 
 The binding lets your app control when the menu opens. Supply your own title, items and contact address, and handle navigation in the selection callback.

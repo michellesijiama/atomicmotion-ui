@@ -19,6 +19,7 @@ let package = Package(
                 .process("JardinOpening"),
                 .copy("GradientGummy"),
                 .copy("BlossomLight"),
+                .copy("LiquidChromeAgent"),
                 .process("ParticleAudio")
             ]
         )
