@@ -7,6 +7,7 @@ const REPO_BLOB_BASE = `https://github.com/${REPO_OWNER}/${REPO_NAME}/blob/${REP
 // Recordings let the gallery show interactions and WebGL scenes without
 // mounting their full demos. The matching PNG is the reduced-motion fallback.
 const COMPONENTS_WITH_PREVIEW_VIDEO = new Set([
+  "liquid-chrome-agent",
   "particle-conversation",
   "organic-ui",
   "digital-stress-reliever",
@@ -137,6 +138,30 @@ export const componentRegistry = {
       { path: "public/components/particle-conversation/first-light.svg", license: "MIT", credit: "Optional cover art for First Light by AtomicMotion." },
     ],
   }),
+  liquidChromeAgent: createComponentMeta({
+    id: "liquid-chrome-agent",
+    index: "028",
+    title: "Liquid Chrome Agent",
+    description:
+      "A morning agent that unfolds from a frosted pill over melting liquid chrome, reads your Oura sleep, books a Lyft and gets your Starbucks latte on DoorDash, with a live card for each app and a Speak button",
+    category: "AI",
+    createdAt: "2026-12-05",
+    codePath: "components/ai/liquid-chrome-agent/liquid-chrome-agent.tsx",
+    // Ray-marched WebGL2 scene, so the gallery card plays a recording.
+    previewStatic: true,
+    requiredAssets: [
+      {
+        path: "public/components/liquid-chrome-agent/starbucks-latte.jpg",
+        license: "Third-party photography, all rights reserved by Starbucks; not MIT",
+        credit: "Starbucks menu product photo of a Caffè Latte, cropped for the DoorDash card.",
+      },
+      {
+        path: "public/components/liquid-chrome-agent/driver-sam.jpg",
+        license: "Unsplash License",
+        credit: "Headshot by Josias Garibay on Unsplash (photo rifCUO-4X8k), the driver in the Lyft card.",
+      },
+    ],
+  }),
   organicUI: createComponentMeta({
     id: "organic-ui",
     index: "025",
@@ -146,7 +171,6 @@ export const componentRegistry = {
     category: "AI",
     createdAt: "2026-11-09",
     codePath: "components/ai/organic-ui/organic-ui.tsx",
-    stageBackground: "gray",
     previewStatic: true,
     requiredAssets: [
       { path: "public/components/organic-ui/kyoto-river.webp", license: "MIT", credit: "AI-generated concept image inspired by Kyoto’s Kamo River." },

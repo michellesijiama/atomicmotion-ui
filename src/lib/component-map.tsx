@@ -8,6 +8,7 @@ import { ParticleConversation } from "@components/ai/particle-conversation/parti
 import { VoiceBloom } from "@components/ai/voice-bloom";
 import { GradientGummyBear } from "@components/3d/gradient-gummy-bear";
 import { ShowreelSphere } from "@components/3d/showreel-sphere";
+import { LiquidChromeAgent } from "@components/ai/liquid-chrome-agent";
 import { BlossomLight } from "@components/control/blossom-light";
 import { ScrollPhaseCursor } from "@components/cursor/scroll-phase-cursor";
 import { CoffeeGauge } from "@components/data-visualization/coffee-gauge";
@@ -86,6 +87,7 @@ export const componentMap: Record<string, ComponentType<{ loop?: boolean }>> = {
   "scroll-phase-cursor": ScrollPhaseCursor,
   "voice-bloom": VoiceBloom,
   "showreel-sphere": ShowreelSphere,
+  "liquid-chrome-agent": LiquidChromeAgent,
   "coffee-gauge": CoffeeGaugePreview,
   "halftone-bloom": HalftoneBloom,
   "blossom-light": BlossomLight, // scales itself to whatever it is put in

@@ -58,6 +58,10 @@ async function prepareCapturePage(page) {
     }
     const root = document.querySelector("body > div");
     if (root) root.style.height = "100vh";
+    // The site reserves a scrollbar gutter, which would leave a strip of
+    // page down the poster's right edge.
+    document.documentElement.style.overflow = "hidden";
+    document.documentElement.style.scrollbarGutter = "auto";
   }, captureBackground);
 }
 
@@ -147,8 +151,14 @@ try {
       }
       // Components whose poster wants a specific moment rather than "shortly
       // after mount".
-      const settle = { "gradient-gummy-bear": 2400, "halftone-bloom": 4200 };
+      const settle = { "gradient-gummy-bear": 2400, "halftone-bloom": 4200, "liquid-chrome-agent": 2000 };
       await page.waitForTimeout(settle[id] ?? 1400);
+      // Its timing depends on frame rate, so wait for the moment itself: the
+      // first line fully said and the reply waiting.
+      if (id === "liquid-chrome-agent") {
+        await page.getByRole("button", { name: "Get me to work" }).waitFor({ timeout: 30000 });
+        await page.waitForTimeout(500);
+      }
     }
     // Shift+G toggles, and Sticker Peel's stage already starts gray.
     if (id !== "sticker-peel") await setStageGray(page);
