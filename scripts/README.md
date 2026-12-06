@@ -9,7 +9,8 @@ repository root through `npm run`, not from this folder.
 | --- | --- |
 | `npm run check` | Every guard, lint, TypeScript, all tests, the production build, route checks and the dependency audit |
 | `npm run verify:responsive` | Opens every page in a browser at phone, tablet, desktop and short landscape sizes |
-| `npm run generate:readmes` | Rewrites each component README, its `index.ts` and the cover grid in the root README |
+| `npm run generate:readmes` | Rewrites each component README, its `index.ts` and the featured covers in the root README |
+| `npm run capture:readme-covers` | Captures the featured covers from the running gallery into `docs/images/covers/` |
 | `npm run capture:home-previews <id>` | Captures a component's gallery poster into `public/previews/<id>.png` |
 | `npm run capture:preview-loop <id>` | Records the looping gallery video for a heavy WebGL component |
 

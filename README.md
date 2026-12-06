@@ -23,8 +23,8 @@ scenes. Everything is free, open source and made to be copied into your own app.
 
 ## Components
 
-Click a cover to open its live demo. **Code** is the full source and **Setup**
-is that component's README with install commands, a working example and props.
+The newest additions. Click a cover to open its live demo. **Code** is the
+full source and **Setup** has install commands, a working example and props.
 
 <!-- component-catalogue:start -->
 <table>
@@ -38,41 +38,9 @@ is that component's README with install commands, a working example and props.
 <td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/bead-club"><img src="docs/images/covers/bead-club.png" width="260" alt="Bead Club preview"></a><br><b>Bead Club</b><br><sub>Play · <a href="https://atomicmotion.dev/components/bead-club">Demo</a> · <a href="components/play/bead-club/bead-club.tsx">Code</a> · <a href="components/play/bead-club/README.md">Setup</a></sub></td>
 <td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/ui-walkthrough"><img src="docs/images/covers/ui-walkthrough.png" width="260" alt="UI Walkthrough preview"></a><br><b>UI Walkthrough</b><br><sub>Template · <a href="https://atomicmotion.dev/components/ui-walkthrough">Demo</a> · <a href="components/template/ui-walkthrough/ui-walkthrough.tsx">Code</a> · <a href="components/template/ui-walkthrough/README.md">Setup</a></sub></td>
 </tr>
-<tr>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/jardin-opening"><img src="docs/images/covers/jardin-opening.png" width="260" alt="Jardin Opening preview"></a><br><b>Jardin Opening</b><br><sub>Immersive · <a href="https://atomicmotion.dev/components/jardin-opening">Demo</a> · <a href="components/immersive/jardin-opening/jardin-opening.tsx">Code</a> · <a href="components/immersive/jardin-opening/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/emoji-sketch"><img src="docs/images/covers/emoji-sketch.png" width="260" alt="Emoji Sketch preview"></a><br><b>Emoji Sketch</b><br><sub>Play · <a href="https://atomicmotion.dev/components/emoji-sketch">Demo</a> · <a href="components/play/emoji-sketch/emoji-sketch.tsx">Code</a> · <a href="components/play/emoji-sketch/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/soft-menu-reveal"><img src="docs/images/covers/soft-menu-reveal.png" width="260" alt="Soft Menu Reveal preview"></a><br><b>Soft Menu Reveal</b><br><sub>Navigation · <a href="https://atomicmotion.dev/components/soft-menu-reveal">Demo</a> · <a href="components/navigation/soft-menu-reveal/soft-menu-reveal.tsx">Code</a> · <a href="components/navigation/soft-menu-reveal/README.md">Setup</a></sub></td>
-</tr>
-<tr>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/filter-dropdown-reveal"><img src="docs/images/covers/filter-dropdown-reveal.png" width="260" alt="Filter Dropdown Reveal preview"></a><br><b>Filter Dropdown Reveal</b><br><sub>Navigation · <a href="https://atomicmotion.dev/components/filter-dropdown-reveal">Demo</a> · <a href="components/navigation/filter-dropdown-reveal/filter-dropdown-reveal.tsx">Code</a> · <a href="components/navigation/filter-dropdown-reveal/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/scroll-scrubbed-typography"><img src="docs/images/covers/scroll-scrubbed-typography.png" width="260" alt="Scroll-Scrubbed Typography preview"></a><br><b>Scroll-Scrubbed Typography</b><br><sub>Typography · <a href="https://atomicmotion.dev/components/scroll-scrubbed-typography">Demo</a> · <a href="components/typography/scroll-scrubbed-typography/scroll-scrubbed-typography.tsx">Code</a> · <a href="components/typography/scroll-scrubbed-typography/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/codex-sidebar-reveal"><img src="docs/images/covers/codex-sidebar-reveal.png" width="260" alt="Codex Sidebar Reveal preview"></a><br><b>Codex Sidebar Reveal</b><br><sub>Navigation · <a href="https://atomicmotion.dev/components/codex-sidebar-reveal">Demo</a> · <a href="components/navigation/codex-sidebar-reveal/codex-sidebar-reveal.tsx">Code</a> · <a href="components/navigation/codex-sidebar-reveal/README.md">Setup</a></sub></td>
-</tr>
-<tr>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/gemini-live"><img src="docs/images/covers/gemini-live.png" width="260" alt="Gemini Live preview"></a><br><b>Gemini Live</b><br><sub>AI · <a href="https://atomicmotion.dev/components/gemini-live">Demo</a> · <a href="components/ai/gemini-live/gemini-live.tsx">Code</a> · <a href="components/ai/gemini-live/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/geometric-logo-reveal"><img src="docs/images/covers/geometric-logo-reveal.png" width="260" alt="Geometric Logo Reveal preview"></a><br><b>Geometric Logo Reveal</b><br><sub>Typography · <a href="https://atomicmotion.dev/components/geometric-logo-reveal">Demo</a> · <a href="components/typography/geometric-logo-reveal/geometric-logo-reveal.tsx">Code</a> · <a href="components/typography/geometric-logo-reveal/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/gradient-gummy-bear"><img src="docs/images/covers/gradient-gummy-bear.png" width="260" alt="Gradient Gummy Bear preview"></a><br><b>Gradient Gummy Bear</b><br><sub>3D · <a href="https://atomicmotion.dev/components/gradient-gummy-bear">Demo</a> · <a href="components/3d/gradient-gummy-bear/gradient-gummy-bear.tsx">Code</a> · <a href="components/3d/gradient-gummy-bear/README.md">Setup</a></sub></td>
-</tr>
-<tr>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/scroll-phase-cursor"><img src="docs/images/covers/scroll-phase-cursor.png" width="260" alt="Scroll Phase Cursor preview"></a><br><b>Scroll Phase Cursor</b><br><sub>Cursor · <a href="https://atomicmotion.dev/components/scroll-phase-cursor">Demo</a> · <a href="components/cursor/scroll-phase-cursor/scroll-phase-cursor.tsx">Code</a> · <a href="components/cursor/scroll-phase-cursor/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/voice-bloom"><img src="docs/images/covers/voice-bloom.png" width="260" alt="Voice Bloom preview"></a><br><b>Voice Bloom</b><br><sub>AI · <a href="https://atomicmotion.dev/components/voice-bloom">Demo</a> · <a href="components/ai/voice-bloom/voice-bloom.tsx">Code</a> · <a href="components/ai/voice-bloom/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/showreel-sphere"><img src="docs/images/covers/showreel-sphere.png" width="260" alt="Showreel Sphere preview"></a><br><b>Showreel Sphere</b><br><sub>3D · <a href="https://atomicmotion.dev/components/showreel-sphere">Demo</a> · <a href="components/3d/showreel-sphere/showreel-sphere.tsx">Code</a> · <a href="components/3d/showreel-sphere/README.md">Setup</a></sub></td>
-</tr>
-<tr>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/coffee-gauge"><img src="docs/images/covers/coffee-gauge.png" width="260" alt="Coffee Gauge preview"></a><br><b>Coffee Gauge</b><br><sub>Data Visualization · <a href="https://atomicmotion.dev/components/coffee-gauge">Demo</a> · <a href="components/data-visualization/coffee-gauge/coffee-gauge.tsx">Code</a> · <a href="components/data-visualization/coffee-gauge/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/halftone-bloom"><img src="docs/images/covers/halftone-bloom.png" width="260" alt="Halftone Bloom preview"></a><br><b>Halftone Bloom</b><br><sub>Data Visualization · <a href="https://atomicmotion.dev/components/halftone-bloom">Demo</a> · <a href="components/data-visualization/halftone-bloom/halftone-bloom.tsx">Code</a> · <a href="components/data-visualization/halftone-bloom/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/blossom-light"><img src="docs/images/covers/blossom-light.png" width="260" alt="Blossom Light preview"></a><br><b>Blossom Light</b><br><sub>Control · <a href="https://atomicmotion.dev/components/blossom-light">Demo</a> · <a href="components/control/blossom-light/blossom-light.tsx">Code</a> · <a href="components/control/blossom-light/README.md">Setup</a></sub></td>
-</tr>
-<tr>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/gradient-event-card"><img src="docs/images/covers/gradient-event-card.png" width="260" alt="Gradient Event Card preview"></a><br><b>Gradient Event Card</b><br><sub>Gradient · <a href="https://atomicmotion.dev/components/gradient-event-card">Demo</a> · <a href="components/gradient/gradient-event-card/gradient-event-card.tsx">Code</a> · <a href="components/gradient/gradient-event-card/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/stamp-tracker"><img src="docs/images/covers/stamp-tracker.png" width="260" alt="Stamp Tracker preview"></a><br><b>Stamp Tracker</b><br><sub>Data Visualization · <a href="https://atomicmotion.dev/components/stamp-tracker">Demo</a> · <a href="components/data-visualization/stamp-tracker/stamp-tracker.tsx">Code</a> · <a href="components/data-visualization/stamp-tracker/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/doodle-calendar"><img src="docs/images/covers/doodle-calendar.png" width="260" alt="Doodle Calendar preview"></a><br><b>Doodle Calendar</b><br><sub>Data Visualization · <a href="https://atomicmotion.dev/components/doodle-calendar">Demo</a> · <a href="components/data-visualization/doodle-calendar/doodle-calendar.tsx">Code</a> · <a href="components/data-visualization/doodle-calendar/README.md">Setup</a></sub></td>
-</tr>
-<tr>
-<td align="center" valign="top" width="33%"><a href="https://atomicmotion.dev/components/pocket-piggy"><img src="docs/images/covers/pocket-piggy.png" width="260" alt="Pocket Piggy preview"></a><br><b>Pocket Piggy</b><br><sub>Play · <a href="https://atomicmotion.dev/components/pocket-piggy">Demo</a> · <a href="components/play/pocket-piggy/pocket-piggy.tsx">Code</a> · <a href="components/play/pocket-piggy/README.md">Setup</a></sub></td>
-<td align="center" valign="top" width="33%"><a href="components/ai/particle-conversation/README.md"><img src="docs/images/covers/particle-conversation.png" width="260" alt="Particle Conversation preview"></a><br><b>Particle Conversation</b><br><sub>AI · <a href="components/ai/particle-conversation/particle-conversation.tsx">Code</a> · <a href="components/ai/particle-conversation/README.md">Setup</a></sub></td>
-</tr>
 </table>
+
+**[See all 26 components in the live gallery](https://atomicmotion.dev)**, or browse their source by category in [components/](components/README.md).
 <!-- component-catalogue:end -->
 
 Gemini Live and Voice Bloom are interface demos and do not connect to an AI
@@ -82,7 +50,7 @@ and backend integration.
 
 ## Use a component
 
-1. Pick a component above and open its **Setup** README.
+1. Pick a component in the [gallery](https://atomicmotion.dev) or in [components/](components/README.md) and open its README.
 2. Copy the `.tsx` file into your own source folder. `index.ts` is optional and
    exports the component, public types and presets.
 3. Install the packages it lists and copy any required assets with their attribution.
@@ -158,7 +126,7 @@ materials and needs no external add-ons or textures.
 ```
 
 Each top-level folder has its own README describing what belongs there. Folder
-docs, public exports and the cover grid above are regenerated from source with
+docs, public exports and the featured covers above are regenerated from source with
 `npm run generate:readmes` and checked in CI. See
 [component folder conventions](components/README.md) and [contributing](CONTRIBUTING.md).
 

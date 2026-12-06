@@ -24,8 +24,8 @@ required assets are copied into the public component repository. See
    from the source. Include optional prop documentation in the source type.
 5. Add a preview: run `npm run capture:home-previews <your-component-id>`
    from the repo root to generate `public/previews/<id>.png`.
-   Then run `npm run capture:readme-covers <your-component-id>` with the
-   gallery running to add its cover to the root README grid.
+   Then run `npm run capture:readme-covers` with the gallery running, since
+   the root README features the newest components.
 6. Preserve keyboard access and focus states — components in this gallery
    are expected to stay usable without a mouse.
 7. All components are free and open source. Keep their source, setup examples,
