@@ -18,7 +18,8 @@
   --jitter-purple: #7a40ed;
   --jitter-blue: #1377e4;
   --jitter-orange: #ff8316;
-  --am-panel-bg: #f5f5f5;
+  /* Frosted: the page shows through, blurred, behind the about and details panels. */
+  --am-panel-bg: rgba(245, 245, 245, 0.7);
   --am-header-bg: transparent;
   --am-nav-bg: rgba(14, 16, 17, 0.06);
   --am-nav-hover-bg: rgba(14, 16, 17, 0.1);

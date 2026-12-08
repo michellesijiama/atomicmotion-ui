@@ -36,7 +36,7 @@ export function ExpandingAboutPanel({
         opacity: open ? 1 : 0,
       }}
       transition={panelTransition}
-      className="fixed inset-x-3 top-3 z-40 max-h-[calc(100dvh-24px)] overflow-hidden rounded-[20px] border border-black/[0.08] bg-[var(--am-panel-bg)] sm:inset-x-4 sm:top-4 sm:max-h-[calc(100dvh-32px)]"
+      className="fixed inset-x-3 top-3 z-40 max-h-[calc(100dvh-24px)] overflow-hidden rounded-[20px] border border-black/[0.08] bg-[var(--am-panel-bg)] backdrop-blur-[32px] backdrop-saturate-150 sm:inset-x-4 sm:top-4 sm:max-h-[calc(100dvh-32px)]"
       aria-hidden={!open}
       inert={!open}
       style={{ pointerEvents: open ? "auto" : "none" }}
