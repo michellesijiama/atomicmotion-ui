@@ -70,6 +70,11 @@ function DoodleCalendarPreview({ loop }: { loop?: boolean }) {
   return <DoodleCalendar loop={loop ?? false} persist={false} />;
 }
 
+function AgentPalsPreview({ loop }: { loop?: boolean }) {
+  // The demo pill is small, so the card shows it larger.
+  return <AgentPals loop={loop} className={loop ? "scale-[1.4]" : undefined} />;
+}
+
 export const componentMap: Record<string, ComponentType<{ loop?: boolean }>> = {
   "particle-conversation": ParticleConversationPreview,
   "organic-ui": OrganicUIPreview,
@@ -91,7 +96,7 @@ export const componentMap: Record<string, ComponentType<{ loop?: boolean }>> = {
   "showreel-sphere": ShowreelSphere,
   "liquid-chrome-agent": LiquidChromeAgent,
   "stitch-agent": StitchAgent,
-  "agent-pals": AgentPals,
+  "agent-pals": AgentPalsPreview,
   "coffee-gauge": CoffeeGaugePreview,
   "halftone-bloom": HalftoneBloom,
   "blossom-light": BlossomLight, // scales itself to whatever it is put in

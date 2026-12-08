@@ -15,7 +15,7 @@ import {
 
 export type AgentPalsProps = {
   className?: string;
-  /** Gallery card flag from the shared component map, accepted and ignored. */
+  /** Plays a demo on its own: swipes to the bunny, taps it and runs through its forms. */
   loop?: boolean;
 };
 
@@ -98,7 +98,7 @@ const CSS = `
 .ap-pill{position:relative;width:${PILL_WIDTH}px;height:${PILL_HEIGHT}px;display:flex;flex-direction:column;justify-content:center;flex:none;padding:12px 0;box-sizing:border-box;border-radius:999px;background:#000;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
 .ap-pill:active{cursor:grabbing}
 .ap-pill[data-picked="true"]{cursor:pointer}
-.ap-pill:focus-visible{box-shadow:0 0 0 3px rgba(0,0,0,0.18)}
+.ap-pill:focus-visible:not([data-pointer]){box-shadow:0 0 0 3px rgba(0,0,0,0.18)}
 .ap-cap{flex:none;overflow:hidden;text-align:center;font-size:13px;line-height:18px;color:#C4C5CB;white-space:nowrap}
 .ap-row{position:relative;flex:none;margin-top:2px;perspective:640px}
 .ap-ring{position:absolute;left:50%;top:50%;width:${CIRCLE + 8}px;height:${CIRCLE + 8}px;margin:${-(CIRCLE + 8) / 2}px 0 0 ${-(CIRCLE + 8) / 2}px;overflow:visible;pointer-events:none;z-index:200}
@@ -118,12 +118,19 @@ type Press = {
   moved: boolean;
 };
 
-export function AgentPals({ className }: AgentPalsProps) {
+// The demo: drag most of a slot, let go so the ring snaps on, and pause.
+const DEMO_DRAG = 0.45;
+const DEMO_DRAG_MS = 420;
+const DEMO_REST_MS = 1100;
+
+export function AgentPals({ className, loop = false }: AgentPalsProps) {
   const reduced = usePrefersReducedMotion();
   const [picked, setPicked] = React.useState(false);
   const [phase, setPhase] = React.useState(0);
   // Choosing breaks the pal into a ring of drops first; it starts acting once it pours back together.
-  const [burst, setBurst] = React.useState(0);
+  // Counted per choice and tied to the pal chosen, so a pal that later turns
+  // into the middle does not burst too.
+  const [burst, setBurst] = React.useState({ n: 0, slot: -1 });
   const [ready, setReady] = React.useState(false);
   const pour = React.useRef(0);
   React.useEffect(() => () => window.clearTimeout(pour.current), []);
@@ -131,6 +138,8 @@ export function AgentPals({ className }: AgentPalsProps) {
   const root = React.useRef<HTMLDivElement>(null);
   const press = React.useRef<Press | null>(null);
   const run = React.useRef<AnimationPlaybackControls | null>(null);
+  // A quick dip in the middle pal's size, so the demo's tap reads as a tap.
+  const tap = useMotionValue(1);
 
   // The track: -index * STEP puts pal `index` in the middle. Unbounded, since the ring wraps.
   const track = useMotionValue(-START * STEP);
@@ -182,7 +191,7 @@ export function AgentPals({ className }: AgentPalsProps) {
       if (reduced) setReady(true);
       else {
         setReady(false);
-        setBurst((b) => b + 1);
+        setBurst((b) => ({ n: b.n + 1, slot: indexAt(track.get()) }));
         pour.current = window.setTimeout(() => setReady(true), BURST * 1000);
       }
     }
@@ -191,9 +200,11 @@ export function AgentPals({ className }: AgentPalsProps) {
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!e.isPrimary || e.button !== 0 || press.current) return;
-    // Pointer selection uses capture without showing the keyboard focus ring.
+    // Keep focus on the pill so the keys work after a click, and mark it so
+    // the focus ring only shows once the keyboard is used.
     e.preventDefault();
-    e.currentTarget.blur();
+    e.currentTarget.dataset.pointer = "";
+    e.currentTarget.focus({ preventScroll: true });
     run.current?.stop();
     const slot = (e.target as HTMLElement).closest<HTMLElement>("[data-slot]");
     press.current = {
@@ -251,7 +262,8 @@ export function AgentPals({ className }: AgentPalsProps) {
     if (!picked) settle(Math.round(p.from / STEP) * STEP);
   };
 
-  const onKeyDown = (e: React.KeyboardEvent) => {
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    delete e.currentTarget.dataset.pointer;
     if (e.key === "Enter" || e.key === " ") choose(!picked);
     else if (e.key === "Escape" && picked) choose(false);
     else if (picked) return;
@@ -269,6 +281,62 @@ export function AgentPals({ className }: AgentPalsProps) {
   }, [picked, ready, reduced]);
   const doing: PalState =
     picked && ready ? STATES[phase % STATES.length] : "idle";
+
+  // The gallery demo swipes over to the bunny, taps it and lets it run
+  // through its forms, then turns the rest of the ring back to the start.
+  const demoDrag = React.useEffectEvent((by: number) => {
+    run.current?.stop();
+    const from = Math.round(track.get() / STEP) * STEP;
+    run.current = animate(track, from - by * STEP * DEMO_DRAG, {
+      duration: DEMO_DRAG_MS / 1000,
+      ease: [0.45, 0, 0.55, 1],
+    });
+  });
+  const demoRelease = React.useEffectEvent((by: number) =>
+    settle((Math.round(track.get() / STEP + by * DEMO_DRAG) - by) * STEP),
+  );
+  const demoTap = React.useEffectEvent(() => {
+    animate(tap, [1, 0.9, 1], { duration: 0.32, ease: EASE });
+  });
+  const demoChoose = React.useEffectEvent((on: boolean) => choose(on));
+  React.useEffect(() => {
+    if (!loop || reduced) return;
+    let alive = true;
+    const timers = new Set<number>();
+    const wait = (ms: number) =>
+      new Promise<void>((done) => {
+        const id = window.setTimeout(() => {
+          timers.delete(id);
+          done();
+        }, ms);
+        timers.add(id);
+      });
+    const swipe = async (by: number) => {
+      demoDrag(by);
+      await wait(DEMO_DRAG_MS);
+      if (alive) demoRelease(by);
+      await wait(DEMO_REST_MS);
+    };
+    const bunny = AGENT_PALS.findIndex((p) => p.id === "bunny");
+    (async () => {
+      await wait(1200);
+      while (alive) {
+        for (let k = 0; k < bunny - START; k++) await swipe(1);
+        demoTap();
+        await wait(160);
+        demoChoose(true);
+        await wait(BURST * 1000 + STATES.length * STATE_MS + 300);
+        demoChoose(false);
+        await wait(1500);
+        for (let k = bunny; k < COUNT; k++) await swipe(1);
+        await wait(600);
+      }
+    })();
+    return () => {
+      alive = false;
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, [loop, reduced]);
 
   const pal = AGENT_PALS[index];
   const spring = reduced ? { duration: 0 } : SOFT;
@@ -303,6 +371,7 @@ export function AgentPals({ className }: AgentPalsProps) {
         onPointerCancel={cancelPress}
         onLostPointerCapture={cancelPress}
         onKeyDown={onKeyDown}
+        onBlur={(e) => delete e.currentTarget.dataset.pointer}
       >
         <motion.div
           className="ap-cap"
@@ -327,9 +396,10 @@ export function AgentPals({ className }: AgentPalsProps) {
               id={p.id}
               track={track}
               focus={focus}
+              tap={tap}
               chosen={i === index}
               state={i === index ? doing : "idle"}
-              burst={i === index ? burst : 0}
+              burst={i === burst.slot ? burst.n : 0}
             />
           ))}
           <motion.svg
@@ -375,6 +445,7 @@ type SlotProps = {
   id: AgentPalId;
   track: MotionValue<number>;
   focus: MotionValue<number>;
+  tap: MotionValue<number>;
   chosen: boolean;
   state: PalState;
   burst: number;
@@ -383,7 +454,7 @@ type SlotProps = {
 // One pal on the ring. Every property follows the track continuously, so
 // mid-swipe looks right. Once a pal is chosen the others fade away and the
 // chosen one grows.
-function Slot({ i, id, track, focus, chosen, state, burst }: SlotProps) {
+function Slot({ i, id, track, focus, tap, chosen, state, burst }: SlotProps) {
   const d = useTransform(track, (v) => wrap(i + v / STEP, COUNT));
   const x = useTransform(d, (v) => pose(v).x);
   const rotateY = useTransform(d, (v) => pose(v).rotateY);
@@ -394,8 +465,9 @@ function Slot({ i, id, track, focus, chosen, state, burst }: SlotProps) {
     mine.set(chosen ? 1 : 0);
   }, [chosen, mine]);
   const scale = useTransform(
-    [d, focus, mine],
-    ([v, f, m]: number[]) => pose(v).scale * (m ? 1 + GROW * f : 1 - 0.3 * f),
+    [d, focus, mine, tap],
+    ([v, f, m, t]: number[]) =>
+      pose(v).scale * (m ? (1 + GROW * f) * t : 1 - 0.3 * f),
   );
   const opacity = useTransform(
     [d, focus, mine],
@@ -624,12 +696,10 @@ const MOODS: {
 const GATHER = 0.6;
 
 const ORDER: AgentPalId[] = ["cat", "frog", "bunny", "bear", "fish"];
-const AGENT_PALS: { id: AgentPalId; label: string }[] = ORDER.map(
-  (id) => {
-    const { label } = MOODS.find((m) => m.id === id)!;
-    return { id, label };
-  },
-);
+const AGENT_PALS: { id: AgentPalId; label: string }[] = ORDER.map((id) => {
+  const { label } = MOODS.find((m) => m.id === id)!;
+  return { id, label };
+});
 
 const COUNT = AGENT_PALS.length;
 
@@ -1348,7 +1418,10 @@ type SceneFrame = {
   head: [number, number];
   parts: Record<string, HTMLElement[]>;
 };
-type WorkSceneAnimation = (f: SceneFrame) => { paw?: Paw; gaze?: [number, number] };
+type WorkSceneAnimation = (f: SceneFrame) => {
+  paw?: Paw;
+  gaze?: [number, number];
+};
 
 const smooth = (a: number, b: number, x: number) => {
   const s = Math.min(1, Math.max(0, (x - a) / (b - a)));
@@ -1628,13 +1701,7 @@ const Hat = ({ c, id }: { c: Tones; id: string }) => (
 );
 
 // The props for one pal's job. The animation loop finds them by data-w.
-function WorkScene({
-  mood,
-  paints,
-}: {
-  mood: AgentPalId;
-  paints: string[];
-}) {
+function WorkScene({ mood, paints }: { mood: AgentPalId; paints: string[] }) {
   const id = `ws-${React.useId().replace(/:/g, "")}`;
   const c: Tones = {
     base: paints[0],

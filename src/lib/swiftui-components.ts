@@ -1,6 +1,11 @@
 export const SWIFT_PACKAGE_REPO = "https://github.com/michellesijiama/atomicmotion-ui";
 
 export const swiftUIComponents = {
+  "agent-pals": {
+    sourceFile: "AgentPals.swift",
+    usage: "Render AgentPals() in a view at least 240 points tall, then swipe to a pal and tap it to choose",
+    previewDescription: "Swipe to the bunny and tap it, then watch it break into drops, pour back together, listen, think in glasses, get an idea and water its seedlings",
+  },
   "liquid-chrome-agent": {
     sourceFile: "LiquidChromeAgent.swift",
     usage: "Render LiquidChromeAgent() in a view at least 420 points tall. Pass background to match the surface behind it, and blur to change how soft the chrome looks under the panel.",

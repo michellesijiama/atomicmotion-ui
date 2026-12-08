@@ -8,6 +8,15 @@ Native components for iOS and iPadOS 17 or later. AtomicMotionUI uses SwiftUI, U
 2. Select the `main` branch and add the **AtomicMotionUI** product to your app target.
 3. For a local checkout, use **Add Local** and select the repository root containing `Package.swift`.
 
+## Agent Pals
+
+Render `AgentPals()` in a view at least 240 points tall. It matches the React version: swipe the black pill to turn the ring of liquid animals, tap the one in the middle to choose it, and it breaks into drops that race round the circle before it pours back to listen, think in its glasses, get an idea and do its own little job. Tap it again to choose another. SwiftUI Canvas draws the liquid, so the view needs no artwork or shaders.
+
+```swift
+AgentPals()
+    .frame(height: 320)
+```
+
 ## Liquid Chrome Agent
 
 Render `LiquidChromeAgent()` in a view at least 420 points tall. It plays the same morning as the React version: the pill opens into a frosted panel, then the agent reads your sleep, books a ride and orders a coffee. Tap a reply to choose it, or the microphone to ask the next question. Metal draws the chrome, the glass and the agent, and SwiftUI lays the text and cards over them. Pass `background` to match the surface behind the view and `blur` to soften or sharpen the chrome under the panel. The two photos are credited in the [asset credits](../ASSETS.md).

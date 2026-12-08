@@ -44,7 +44,7 @@ The wrapper provides a bounded preview area. Resize it or pass `className` to fi
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `className` | `string` | — | Additional classes for the root container. |
-| `loop` | `boolean` | — | Gallery card flag from the shared component map, accepted and ignored. |
+| `loop` | `boolean` | `false` | Plays a demo on its own: swipes to the bunny, taps it and runs through its forms. |
 
 Named export: `AgentPals`. Public types: `AgentPalsProps`.
 - **Source access:** Free and open source.
