@@ -120,6 +120,13 @@ try {
       await page.evaluate(() => document.activeElement?.blur());
       await page.mouse.move(2, 2);
       await page.waitForTimeout(600);
+    } else if (id === "agent-pals") {
+      // The live card shows the pill at 1.4x on a 960 x 760 stage cropped to
+      // 4:5, which is 2.21x on this 960 x 1200 poster.
+      await page.locator(".ap-root").evaluate((root) => {
+        root.style.zoom = "2.21";
+      });
+      await page.waitForTimeout(1400);
     } else if (id === "stamp-tracker") {
       // The poster is the Week view at rest, once the cards have risen into place.
       await page.waitForSelector('[role="tab"]');
@@ -160,8 +167,8 @@ try {
         await page.waitForTimeout(500);
       }
     }
-    // Shift+G toggles, and Sticker Peel's stage already starts gray.
-    if (id !== "sticker-peel") await setStageGray(page);
+    // Shift+G toggles, and these stages already start gray.
+    if (id !== "sticker-peel" && id !== "agent-pals") await setStageGray(page);
     await page.waitForTimeout(400);
     await hideDevOverlay(page);
     await page.screenshot({

@@ -8,7 +8,7 @@ scenes. Everything is free, open source and made to be copied into your own app.
 
 **[Open the live gallery at atomicmotion.dev](https://atomicmotion.dev)**
 
-[![The AtomicMotion gallery, showing Liquid Chrome Agent, Organic UI, Digital Stress Reliever and Sticker Peel](docs/images/hero.png)](https://atomicmotion.dev)
+[![The AtomicMotion gallery, showing Agent Pals, Liquid Chrome Agent, Organic UI and Digital Stress Reliever](docs/images/hero.png)](https://atomicmotion.dev)
 
 [Components](#components) · [Use a component](#use-a-component) · [SwiftUI](#swiftui-for-ios) · [3D Studio](#3d-studio) · [Repository layout](#repository-layout) · [Run it locally](#run-it-locally)
 
