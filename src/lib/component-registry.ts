@@ -175,6 +175,17 @@ export const componentRegistry = {
     codePath: "components/ai/stitch-agent/stitch-agent.tsx",
     stageBackground: "gray",
   }),
+  agentPals: createComponentMeta({
+    id: "agent-pals",
+    index: "030",
+    title: "Agent Pals",
+    description:
+      "A slim black pill of little liquid animals that turn like cover flow as you swipe, then break into racing water drops and pour back as your agent, who listens, thinks in glasses, gets an idea and does its own little job",
+    category: "AI",
+    createdAt: "2026-12-07",
+    codePath: "components/ai/agent-pals/agent-pals.tsx",
+    stageBackground: "gray",
+  }),
   organicUI: createComponentMeta({
     id: "organic-ui",
     index: "025",

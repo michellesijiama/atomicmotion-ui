@@ -10,6 +10,7 @@ import { GradientGummyBear } from "@components/3d/gradient-gummy-bear";
 import { ShowreelSphere } from "@components/3d/showreel-sphere";
 import { LiquidChromeAgent } from "@components/ai/liquid-chrome-agent";
 import { StitchAgent } from "@components/ai/stitch-agent";
+import { AgentPals } from "@components/ai/agent-pals";
 import { BlossomLight } from "@components/control/blossom-light";
 import { ScrollPhaseCursor } from "@components/cursor/scroll-phase-cursor";
 import { CoffeeGauge } from "@components/data-visualization/coffee-gauge";
@@ -90,6 +91,7 @@ export const componentMap: Record<string, ComponentType<{ loop?: boolean }>> = {
   "showreel-sphere": ShowreelSphere,
   "liquid-chrome-agent": LiquidChromeAgent,
   "stitch-agent": StitchAgent,
+  "agent-pals": AgentPals,
   "coffee-gauge": CoffeeGaugePreview,
   "halftone-bloom": HalftoneBloom,
   "blossom-light": BlossomLight, // scales itself to whatever it is put in
