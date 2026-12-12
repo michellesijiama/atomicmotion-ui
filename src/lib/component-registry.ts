@@ -186,6 +186,39 @@ export const componentRegistry = {
     codePath: "components/ai/agent-pals/agent-pals.tsx",
     stageBackground: "gray",
   }),
+  agentRing: createComponentMeta({
+    id: "agent-ring",
+    index: "031",
+    title: "Agent Ring",
+    description:
+      "A smart ring in matte grey with sculpted flowers and a glowing gem that shows what your agent is doing, and a panel to change the flowers, the metal and the stone",
+    category: "AI",
+    createdAt: "2026-12-10",
+    codePath: "components/ai/agent-ring/agent-ring.tsx",
+    previewStatic: true,
+    stageBackground: "gray",
+    hidden: true,
+  }),
+  paperBloom: createComponentMeta({
+    id: "paper-bloom",
+    index: "032",
+    title: "Paper Bloom",
+    description:
+      "A museum guide agent that talks you through Chinese landscape painting line by line while each mountain and pine, blind-embossed in black paper, sinks into the sheet and swells into the next work",
+    category: "Typography",
+    createdAt: "2026-12-11",
+    codePath: "components/typography/paper-bloom/paper-bloom.tsx",
+    previewStatic: true,
+    stageBackground: "gray",
+    requiredAssets: [
+      {
+        path: "public/components/paper-bloom/ (5 .png files)",
+        license: "CC0 1.0 Universal (public domain dedication)",
+        credit:
+          'Emboss height maps traced from public-domain paintings in The Metropolitan Museum of Art Open Access (metmuseum.org/art/collection): Qu Ding, "Summer Mountains" (ca. 1050, object 39915); Guo Xi, "Old Trees, Level Distance" (ca. 1080, object 39668); Xu Daoning, "Snow-covered Mountains" (object 51762); Zhao Mengfu, "Twin Pines, Level Distance" (ca. 1310, object 40508); Wang Meng, "Red Cliffs and Green Valleys" (ca. 1367, object 45637).',
+      },
+    ],
+  }),
   organicUI: createComponentMeta({
     id: "organic-ui",
     index: "025",

@@ -9,5 +9,12 @@
     "public/paintings/patinir-penitence-of-saint-jerome.jpg",
     "public/paintings/bosch-adoration-of-the-magi.jpg"
   ],
-  "blossom-light": ["public/textures/wall-shadow.jpg"]
+  "blossom-light": ["public/textures/wall-shadow.jpg"],
+  "paper-bloom": [
+    "public/components/paper-bloom/summer-mountains.png",
+    "public/components/paper-bloom/old-trees.png",
+    "public/components/paper-bloom/snow-mountains.png",
+    "public/components/paper-bloom/twin-pines.png",
+    "public/components/paper-bloom/red-cliffs.png"
+  ]
 }

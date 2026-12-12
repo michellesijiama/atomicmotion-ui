@@ -11,6 +11,8 @@ import { ShowreelSphere } from "@components/3d/showreel-sphere";
 import { LiquidChromeAgent } from "@components/ai/liquid-chrome-agent";
 import { StitchAgent } from "@components/ai/stitch-agent";
 import { AgentPals } from "@components/ai/agent-pals";
+import { AgentRing } from "@components/ai/agent-ring";
+import { PaperBloom, PaperBloomFit } from "@components/typography/paper-bloom";
 import { BlossomLight } from "@components/control/blossom-light";
 import { ScrollPhaseCursor } from "@components/cursor/scroll-phase-cursor";
 import { CoffeeGauge } from "@components/data-visualization/coffee-gauge";
@@ -75,6 +77,19 @@ function AgentPalsPreview({ loop }: { loop?: boolean }) {
   return <AgentPals loop={loop} className={loop ? "scale-[1.4]" : undefined} />;
 }
 
+function PaperBloomPreview({ loop }: { loop?: boolean }) {
+  // The card shows the sheet a little larger so it fills the card. The detail
+  // page shrinks it to fit under the header, so the page never scrolls.
+  if (loop) {
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        <PaperBloom loop scale={1.15} />
+      </div>
+    );
+  }
+  return <PaperBloomFit />;
+}
+
 export const componentMap: Record<string, ComponentType<{ loop?: boolean }>> = {
   "particle-conversation": ParticleConversationPreview,
   "organic-ui": OrganicUIPreview,
@@ -97,6 +112,8 @@ export const componentMap: Record<string, ComponentType<{ loop?: boolean }>> = {
   "liquid-chrome-agent": LiquidChromeAgent,
   "stitch-agent": StitchAgent,
   "agent-pals": AgentPalsPreview,
+  "agent-ring": AgentRing,
+  "paper-bloom": PaperBloomPreview,
   "coffee-gauge": CoffeeGaugePreview,
   "halftone-bloom": HalftoneBloom,
   "blossom-light": BlossomLight, // scales itself to whatever it is put in
