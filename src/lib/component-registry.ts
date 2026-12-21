@@ -122,22 +122,6 @@ function createComponentMeta(meta: ComponentMetaInput): ComponentMeta {
 }
 
 export const componentRegistry = {
-  particleConversation: createComponentMeta({
-    id: "particle-conversation",
-    hidden: true,
-    index: "027",
-    title: "Particle Conversation",
-    description: "A blue particle field and a monochrome waveform react to music or a microphone inside a black landscape card.",
-    category: "AI",
-    createdAt: "2026-11-12",
-    codePath: "components/ai/particle-conversation/particle-conversation.tsx",
-    previewStatic: true,
-    previewInset: true,
-    requiredAssets: [
-      { path: "public/components/particle-conversation/first-light.mp3", license: "MIT", credit: "Optional original demo track by AtomicMotion." },
-      { path: "public/components/particle-conversation/first-light.svg", license: "MIT", credit: "Optional cover art for First Light by AtomicMotion." },
-    ],
-  }),
   liquidChromeAgent: createComponentMeta({
     id: "liquid-chrome-agent",
     index: "028",
@@ -274,6 +258,21 @@ export const componentRegistry = {
     codePath: "components/play/sticker-peel/sticker-peel.tsx",
     stageBackground: "gray",
     previewStatic: true,
+  }),
+  particleConversation: createComponentMeta({
+    id: "particle-conversation",
+    index: "027",
+    title: "Particle Conversation",
+    description: "A blue particle field and a monochrome waveform react to music or a microphone inside a black landscape card.",
+    category: "AI",
+    createdAt: "2026-11-12",
+    codePath: "components/ai/particle-conversation/particle-conversation.tsx",
+    previewStatic: true,
+    previewInset: true,
+    requiredAssets: [
+      { path: "public/components/particle-conversation/first-light.mp3", license: "MIT", credit: "Optional original demo track by AtomicMotion." },
+      { path: "public/components/particle-conversation/first-light.svg", license: "MIT", credit: "Optional cover art for First Light by AtomicMotion." },
+    ],
   }),
   beadClub: createComponentMeta({
     id: "bead-club",
