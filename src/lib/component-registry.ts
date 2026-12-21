@@ -261,6 +261,7 @@ export const componentRegistry = {
   }),
   particleConversation: createComponentMeta({
     id: "particle-conversation",
+    hidden: true,
     index: "027",
     title: "Particle Conversation",
     description: "A blue particle field and a monochrome waveform react to music or a microphone inside a black landscape card.",
